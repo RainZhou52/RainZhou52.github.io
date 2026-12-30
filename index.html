@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chronos4D: Consistent Novel-View Synthesis of Dynamic Scenes from Unposed Videos</title>
+  <meta name="description" content="Explore a recorded event from new viewpoints. See single- and multi-camera videos, interactive camera paths, comparisons and ablations for Chronos4D.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="lineup.js"></script>
+  <script defer src="trajectory.js"></script>
+  <script defer src="metrics.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body class="at-top">
+  <header class="mast">
+    <a href="#top" class="brand"><img src="mark.svg" alt=""><span class="word">Chronos<em>4D</em></span></a>
+    <button data-popup="paper" hidden>Paper <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></button>
+  </header>
+  <nav aria-label="On this page" class="rail">
+    <button class="menu" aria-expanded="false" aria-controls="links" aria-label="On this page"><svg viewBox="0 0 16 16"><path d="M3 4h10M3 8h10M3 12h10"/></svg></button>
+    <div id="links"></div>
+  </nav>
+  <main>
+    <section id="top" class="shell">
+      <div class="intro">
+        <h1><span class="word">Chronos<em>4D</em></span><span class="sr">: </span><span class="subtitle">Consistent Novel-View Synthesis of Dynamic Scenes from Unposed Videos</span></h1>
+        <div class="authors"><span>Xiaoyu Zhou</span>, <span>Jiahao You</span>, <span>Yajiao Xiong</span>, <span>Dingwei Xian</span>, <span>Yongtao Wang</span>, <span>Ming-Hsuan Yang</span></div>
+        <p>A real-world event happens only once. <strong>Replay it from freely chosen viewpoints</strong> while preserving the geometry, appearance, and motion captured by one or more cameras.</p>
+        <div class="actions">
+          <a class="pdf-link" hidden target="_blank" rel="noopener" aria-label="Open paper PDF"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2h8l4 4v12H4zM12 2v5h4M7 10h6m-6 4h4"/></svg>PDF</a>
+          <a class="appendix-link" hidden target="_blank" rel="noopener" title="Full paper with supplementary material (PDF)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5Q6 2 2 4v12q4-2 8 1 4-3 8-1V4q-4-2-8 1v12"/></svg>Appendix</a>
+          <a class="primary" href="#motivation"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg>Explore</a>
+          <button data-popup="bib"><svg viewBox="0 0 16 16"><path d="M3.5 2h9v12L8 11l-4.5 3z"/></svg>BibTeX</button>
+        </div>
+      </div>
+      <div class="feature">
+        <button class="scene-now" aria-controls="scene-menu" aria-expanded="false">
+          <span class="dots"></span><small></small><b></b><span class="switch">Switch scene <svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></span>
+        </button>
+        <div id="scene-menu" hidden></div>
+        <div class="screen">
+          <div class="screen-head">
+            <span><img src="mark.svg" alt=""><b>Chronos4D</b> Highlights</span>
+            <button class="speed" aria-label="Playback speed">1×</button>
+            <button class="replay" aria-label="Replay scene" title="Replay scene"><svg viewBox="0 0 20 20"><path d="M5 6a6.5 6.5 0 1 1-1.4 6M5 2v4h4"/></svg></button>
+          </div>
+          <div class="media"><video muted playsinline loop disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" preload="auto" aria-label="Featured result"></video></div>
+          <div class="strip" aria-label="Featured scenes"></div>
+        </div>
+      </div>
+    </section>
+    <section id="motivation">
+      <div class="shell">
+        <div class="heading">
+          <span>01</span><h2>Motivation</h2>
+          <div class="figure-intro"><p>What should stay consistent when the camera moves?</p>
+            <div class="input-choices" role="group" aria-label="Play scene inputs">
+              <span>View inputs</span>
+              <button data-input="concert" aria-haspopup="dialog">Concert</button>
+              <button data-input="square" aria-haspopup="dialog">Square</button>
+              <button data-input="fjord" aria-haspopup="dialog">Fjord</button>
+            </div></div>
+        </div>
+        <figure class="paper-figure">
+          <div class="figure-view" tabindex="0" aria-label="Motivation figure">
+            <div class="diagram">
+              <img src="figures/motivation.png" width="3200" height="1359" loading="lazy" alt="A gesture seen by two cameras, a statue at the intersection of two paths, and a shoreline revisited after 60 seconds.">
+              <svg viewBox="0 0 1200 510" aria-hidden="true">
+                <circle r="5" fill="#d85125" stroke="white" stroke-width="1.8">
+                  <animateMotion path="M66 129 L159 100" dur="2.5s" begin="-0s" repeatCount="indefinite"/>
+                </circle>
+                <circle r="5" fill="#1966b0" stroke="white" stroke-width="1.8">
+                  <animateMotion path="M298 151 L159 100" dur="2.5s" begin="-0s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="160" cy="100" r="6" stroke="#ffb318" stroke-width="2.2">
+                  <animate attributeName="r" values="6;17;17" dur="2.5s" begin="-0s" repeatCount="indefinite"/>
+                  <animate attributeName="opacity" values="1;0;0" dur="2.5s" begin="-0s" repeatCount="indefinite"/>
+                </circle>
+                <circle r="5" fill="#7348bb" stroke="white" stroke-width="1.8">
+                  <animateMotion path="M465 86 C512 86 553 110 600 131 S692 176 739 176" dur="5s" begin="-0s" repeatCount="indefinite"/>
+                </circle>
+                <circle r="5" fill="#106cb4" stroke="white" stroke-width="1.8">
+                  <animateMotion path="M465 176 C512 176 553 152 600 131 S692 86 739 86" dur="5s" begin="-0s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="600" cy="131" r="14" stroke="#ffb318" stroke-width="2.2">
+                  <animate attributeName="r" values="14;25;25" dur="2.5s" begin="-0s" repeatCount="indefinite"/>
+                  <animate attributeName="opacity" values="1;0;0" dur="2.5s" begin="-0s" repeatCount="indefinite"/>
+                </circle>
+                <circle r="6" fill="#008678" stroke="white" stroke-width="1.8">
+                  <animateMotion path="M1007 172 L860 129 L1007 80 L1154 129 Z" dur="5s" begin="-0s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="1007" cy="172" r="23" stroke="#ffb318" stroke-width="2.2">
+                  <animate attributeName="r" values="23;34;34" dur="2.5s" begin="-0s" repeatCount="indefinite"/>
+                  <animate attributeName="opacity" values="1;0;0" dur="2.5s" begin="-0s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="46" cy="391" r="17" stroke="#ffb318" stroke-width="2.2">
+                  <animate attributeName="r" values="17;28;28" dur="2.5s" begin="-1s" repeatCount="indefinite"/>
+                  <animate attributeName="opacity" values="1;0;0" dur="2.5s" begin="-1s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="242" cy="391" r="17" stroke="#ffb318" stroke-width="2.2">
+                  <animate attributeName="r" values="17;28;28" dur="2.5s" begin="-1s" repeatCount="indefinite"/>
+                  <animate attributeName="opacity" values="1;0;0" dur="2.5s" begin="-1s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="450" cy="382" r="33" stroke="#ffb318" stroke-width="2.2">
+                  <animate attributeName="r" values="33;44;44" dur="2.5s" begin="-1s" repeatCount="indefinite"/>
+                  <animate attributeName="opacity" values="1;0;0" dur="2.5s" begin="-1s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="638" cy="382" r="33" stroke="#ffb318" stroke-width="2.2">
+                  <animate attributeName="r" values="33;44;44" dur="2.5s" begin="-1s" repeatCount="indefinite"/>
+                  <animate attributeName="opacity" values="1;0;0" dur="2.5s" begin="-1s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="905" cy="394" r="23" stroke="#ffb318" stroke-width="2.2">
+                  <animate attributeName="r" values="23;34;34" dur="2.5s" begin="-1s" repeatCount="indefinite"/>
+                  <animate attributeName="opacity" values="1;0;0" dur="2.5s" begin="-1s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="1103" cy="394" r="23" stroke="#ffb318" stroke-width="2.2">
+                  <animate attributeName="r" values="23;34;34" dur="2.5s" begin="-1s" repeatCount="indefinite"/>
+                  <animate attributeName="opacity" values="1;0;0" dur="2.5s" begin="-1s" repeatCount="indefinite"/>
+                </circle>
+              </svg>
+            </div>
+          </div>
+          <figcaption>
+            <p><strong>Three checks for consistency.</strong> Compare the guitarist’s gesture across viewpoints, the statue where two paths meet, and the shoreline when the camera returns.</p>
+            <button class="zoom-toggle">Zoom in</button>
+            <a href="figures/motivation.pdf" target="_blank" rel="noopener" aria-label="Open motivation figure as PDF">PDF ↗</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <div id="examples"></div>
+    <section id="method" class="band">
+      <div class="shell">
+        <div class="heading">
+          <span>12</span><h2>Method</h2>
+          <div class="figure-intro"><p>How does Chronos4D preserve a dynamic event across camera paths?</p></div>
+        </div>
+        <figure class="paper-figure">
+          <div class="figure-view" tabindex="0" aria-label="Method figure">
+            <div class="diagram">
+              <img src="figures/method.png" width="3200" height="1367" loading="lazy" alt="A shared encoder builds a latent 4D Gaussian field. Target rays query event cues. Source memory, history and a video prior guide few-step generation.">
+              <svg viewBox="0 0 1200 513" aria-hidden="true">
+                <circle r="3.7" fill="#185680" stroke="white" stroke-width="1.8">
+                  <animateMotion path="M137 162 H159" dur="1.3s" begin="-0s" repeatCount="indefinite"/>
+                </circle>
+                <circle r="3.7" fill="#1178c3" stroke="white" stroke-width="1.8">
+                  <animateMotion path="M248 162 H262 V88 H278" dur="2s" begin="-0s" repeatCount="indefinite"/>
+                </circle>
+                <circle r="3.7" fill="#e45227" stroke="white" stroke-width="1.8">
+                  <animateMotion path="M248 162 H262 V234 H278" dur="2s" begin="-0s" repeatCount="indefinite"/>
+                </circle>
+                <circle r="3.7" fill="#1178c3" stroke="white" stroke-width="1.8">
+                  <animateMotion path="M392 88 H404 V107 H418" dur="1.8s" begin="-0s" repeatCount="indefinite"/>
+                </circle>
+                <circle r="3.7" fill="#e45227" stroke="white" stroke-width="1.8">
+                  <animateMotion path="M392 234 H404 V207 H418" dur="1.8s" begin="-0s" repeatCount="indefinite"/>
+                </circle>
+                <circle r="3.7" fill="#ba7400" stroke="white" stroke-width="1.8">
+                  <animateMotion path="M706 285 V210" dur="1.7s" begin="-0s" repeatCount="indefinite"/>
+                </circle>
+                <circle r="3.7" fill="#ba7400" stroke="white" stroke-width="1.8">
+                  <animateMotion path="M758 301 H774 V165 H800" dur="2.8s" begin="-0.4s" repeatCount="indefinite"/>
+                </circle>
+                <circle r="3.7" fill="#197bd2" stroke="white" stroke-width="1.8">
+                  <animateMotion path="M1044 82 H1075 V149" dur="2s" begin="-0s" repeatCount="indefinite"/>
+                </circle>
+                <circle r="3.7" fill="#008674" stroke="white" stroke-width="1.8">
+                  <animateMotion path="M1044 246 H1075 V177" dur="2s" begin="-0s" repeatCount="indefinite"/>
+                </circle>
+                <circle r="3.7" fill="#7244c9" stroke="white" stroke-width="1.8">
+                  <animateMotion path="M1044 163 H1061" dur="1.3s" begin="-0s" repeatCount="indefinite"/>
+                </circle>
+                <circle r="3.7" fill="#008674" stroke="white" stroke-width="1.8">
+                  <animateMotion path="M1147 274 V305 H856 V268" dur="4s" begin="-0s" repeatCount="indefinite"/>
+                </circle>
+                <circle r="3.7" fill="#008674" stroke="white" stroke-width="1.8">
+                  <animateMotion path="M1147 305 V379 H1101" dur="2.6s" begin="-1s" repeatCount="indefinite"/>
+                </circle>
+                <circle r="3.7" fill="#008674" stroke="white" stroke-width="1.8">
+                  <animateMotion path="M1147 379 V454 H1101" dur="2.6s" begin="-0s" repeatCount="indefinite"/>
+                </circle>
+                <circle r="3.7" fill="#008674" stroke="white" stroke-width="1.8">
+                  <animateMotion path="M145 411 H196" dur="2s" begin="-0s" repeatCount="indefinite"/>
+                </circle>
+                <circle r="3.7" fill="#7b42cb" stroke="white" stroke-width="1.8">
+                  <animateMotion path="M325 411 H379" dur="2s" begin="-1s" repeatCount="indefinite"/>
+                </circle>
+                <circle r="3.7" fill="#7b42cb" stroke="white" stroke-width="1.8">
+                  <animateMotion path="M503 409 H530" dur="1.5s" begin="-0s" repeatCount="indefinite"/>
+                </circle>
+                <circle r="3.7" fill="#7b42cb" stroke="white" stroke-width="1.8">
+                  <animateMotion path="M618 407 H652 V373 H668" dur="2.4s" begin="-0s" repeatCount="indefinite"/>
+                </circle>
+                <circle r="3.7" fill="#7b42cb" stroke="white" stroke-width="1.8">
+                  <animateMotion path="M618 407 H652 V441 H668" dur="2.4s" begin="-0s" repeatCount="indefinite"/>
+                </circle>
+                <circle r="3.7" fill="#008674" stroke="white" stroke-width="1.8">
+                  <animateMotion path="M110 448 V481 H574 V441" dur="5s" begin="-0.4s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="1067" cy="379" r="32" stroke="#ffb318" stroke-width="2.2">
+                  <animate attributeName="r" values="32;43;43" dur="2.5s" begin="-0s" repeatCount="indefinite"/>
+                  <animate attributeName="opacity" values="1;0;0" dur="2.5s" begin="-0s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="1067" cy="453" r="32" stroke="#ffb318" stroke-width="2.2">
+                  <animate attributeName="r" values="32;43;43" dur="2.5s" begin="-0s" repeatCount="indefinite"/>
+                  <animate attributeName="opacity" values="1;0;0" dur="2.5s" begin="-0s" repeatCount="indefinite"/>
+                </circle>
+                <rect x="24" y="375" width="13" height="68" rx="2" fill="#fff" opacity=".48">
+                  <animate attributeName="x" values="24;120;24" dur="4s" repeatCount="indefinite"/>
+                </rect>
+                <rect x="208" y="375" width="13" height="68" rx="2" fill="#fff" opacity=".48">
+                  <animate attributeName="x" values="208;304;208" dur="4s" repeatCount="indefinite"/>
+                </rect>
+                <rect x="391" y="375" width="13" height="68" rx="2" fill="#fff" opacity=".48">
+                  <animate attributeName="x" values="391;487;391" dur="4s" repeatCount="indefinite"/>
+                </rect>
+              </svg>
+            </div>
+          </div>
+          <figcaption>
+            <p><strong>From recordings to new views.</strong> The encoder separates static structure from motion. At each target pose and time, the model combines source evidence, exploration history and a video prior, then adds the new view to its history.</p>
+            <button class="zoom-toggle">Zoom in</button>
+            <a href="figures/method.pdf" target="_blank" rel="noopener" aria-label="Open method figure as PDF">PDF ↗</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="data">
+      <div class="shell">
+        <div class="heading"><span>13</span><h2>Experiments</h2>
+          <p>Explore Tables 1–8. DyCheck and RealEstate10K share Table 5.</p>
+        </div>
+        <nav class="experiment-index" aria-label="Quantitative results"></nav>
+      </div>
+    </section>
+    <section id="end">
+      <div class="shell">
+        <h2>Thank you for watching!</h2>
+        <p class="word">Chronos<em>4D</em></p>
+        <p class="subtitle">Consistent Novel-View Synthesis of Dynamic Scenes from Unposed Videos</p>
+        <div class="actions">
+          <a class="pdf-link" hidden target="_blank" rel="noopener" aria-label="Open paper PDF"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2h8l4 4v12H4zM12 2v5h4M7 10h6m-6 4h4"/></svg>PDF</a>
+          <a class="appendix-link" hidden target="_blank" rel="noopener" title="Full paper with supplementary material (PDF)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5Q6 2 2 4v12q4-2 8 1 4-3 8-1V4q-4-2-8 1v12"/></svg>Appendix</a>
+          <a class="primary" href="#top">Back to top</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="paper" aria-label="Chronos4D paper">
+    <button class="close" aria-label="Close">×</button>
+    <a hidden target="_blank" rel="noopener">Open PDF in a new tab ↗</a>
+    <iframe title="Chronos4D paper"></iframe>
+  </dialog>
+  <dialog id="recordings" aria-labelledby="recording-title">
+    <button class="close" aria-label="Close">×</button>
+    <h3 id="recording-title"></h3>
+    <div class="recording-grid"></div>
+    <button class="speed" aria-label="Playback speed">1×</button>
+  </dialog>
+  <dialog id="bib">
+    <button class="close" aria-label="Close">×</button>
+    <h2>BibTeX</h2>
+    <pre>@misc{chronos4d,
+  title = {{Chronos4D}: Consistent Novel-View Synthesis of Dynamic Scenes from Unposed Videos},
+  author = {Xiaoyu Zhou and Jiahao You and Yajiao Xiong and Dingwei Xian and Yongtao Wang and Ming-Hsuan Yang}
+}</pre>
+    <button class="primary" id="copy">Copy BibTeX</button>
+  </dialog>
+  <dialog id="viewer"><button class="close" aria-label="Close">×</button><div></div><button class="speed" aria-label="Playback speed">1×</button></dialog>
+</body>
+</html>
