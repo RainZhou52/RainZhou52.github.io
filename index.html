@@ -17,7 +17,7 @@
 <body class="at-top">
   <header class="mast">
     <a href="#top" class="brand"><img src="mark.svg" alt=""><span class="word">Chronos<em>4D</em></span></a>
-    <button data-popup="paper" hidden>Paper <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></button>
+    <button data-popup="paper" aria-haspopup="dialog">Paper <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></button>
   </header>
   <nav aria-label="On this page" class="rail">
     <button class="menu" aria-expanded="false" aria-controls="links" aria-label="On this page"><svg viewBox="0 0 16 16"><path d="M3 4h10M3 8h10M3 12h10"/></svg></button>
@@ -30,8 +30,8 @@
         <div class="authors"><span>Xiaoyu Zhou</span>, <span>Jiahao You</span>, <span>Yajiao Xiong</span>, <span>Dingwei Xian</span>, <span>Yongtao Wang</span>, <span>Ming-Hsuan Yang</span></div>
         <p>A real-world event happens only once. <strong>Replay it from freely chosen viewpoints</strong> while preserving the geometry, appearance, and motion captured by one or more cameras.</p>
         <div class="actions">
-          <a class="pdf-link" hidden target="_blank" rel="noopener" aria-label="Open paper PDF"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2h8l4 4v12H4zM12 2v5h4M7 10h6m-6 4h4"/></svg>PDF</a>
-          <a class="appendix-link" hidden target="_blank" rel="noopener" title="Full paper with supplementary material (PDF)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5Q6 2 2 4v12q4-2 8 1 4-3 8-1V4q-4-2-8 1v12"/></svg>Appendix</a>
+          <button class="pdf-link" data-popup="paper" aria-haspopup="dialog" aria-label="Open paper PDF"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2h8l4 4v12H4zM12 2v5h4M7 10h6m-6 4h4"/></svg>PDF</button>
+          <a class="appendix-link" role="link" aria-disabled="true" target="_blank" rel="noopener" title="Appendix not yet available"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5Q6 2 2 4v12q4-2 8 1 4-3 8-1V4q-4-2-8 1v12"/></svg>Appendix</a>
           <a class="primary" href="#motivation"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg>Explore</a>
           <button data-popup="bib"><svg viewBox="0 0 16 16"><path d="M3.5 2h9v12L8 11l-4.5 3z"/></svg>BibTeX</button>
         </div>
@@ -242,8 +242,8 @@
         <p class="word">Chronos<em>4D</em></p>
         <p class="subtitle">Consistent Novel-View Synthesis of Dynamic Scenes from Unposed Videos</p>
         <div class="actions">
-          <a class="pdf-link" hidden target="_blank" rel="noopener" aria-label="Open paper PDF"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2h8l4 4v12H4zM12 2v5h4M7 10h6m-6 4h4"/></svg>PDF</a>
-          <a class="appendix-link" hidden target="_blank" rel="noopener" title="Full paper with supplementary material (PDF)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5Q6 2 2 4v12q4-2 8 1 4-3 8-1V4q-4-2-8 1v12"/></svg>Appendix</a>
+          <button class="pdf-link" data-popup="paper" aria-haspopup="dialog" aria-label="Open paper PDF"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2h8l4 4v12H4zM12 2v5h4M7 10h6m-6 4h4"/></svg>PDF</button>
+          <a class="appendix-link" role="link" aria-disabled="true" target="_blank" rel="noopener" title="Appendix not yet available"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5Q6 2 2 4v12q4-2 8 1 4-3 8-1V4q-4-2-8 1v12"/></svg>Appendix</a>
           <a class="primary" href="#top">Back to top</a>
         </div>
       </div>
@@ -251,7 +251,7 @@
   </main>
   <dialog id="paper" aria-label="Chronos4D paper">
     <button class="close" aria-label="Close">×</button>
-    <a hidden target="_blank" rel="noopener">Open PDF in a new tab ↗</a>
+    <a href="TPAMI_Chronos4D_Submit.pdf" target="_blank" rel="noopener">Open PDF in a new tab ↗</a>
     <iframe title="Chronos4D paper"></iframe>
   </dialog>
   <dialog id="recordings" aria-labelledby="recording-title">

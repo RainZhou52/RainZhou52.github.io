@@ -70,7 +70,8 @@ h1 .word,#end .word { font-size:clamp(72px,min(6.5vw,var(--max)*.077),158px) }
 .actions { margin-top:26px;gap:10px;flex-wrap:wrap }
 .actions>*,.primary { justify-content:center;gap:8px;border-radius:32px;background:white;border:1px solid var(--ink);min-height:44px;padding:0 18px;font:700 14px/1.2 var(--sans);transition:.18s }
 .primary,.actions .primary { color:white;background:var(--ink);width:fit-content }
-.actions>*:hover,.primary:hover { transform:translateY(-2px);box-shadow:0 5px 14px #0e344520 }
+.actions>[aria-disabled=true] { color:var(--muted);background:var(--band);border-color:var(--line);cursor:not-allowed }
+.actions>*:not([aria-disabled=true]):hover,.primary:hover { transform:translateY(-2px);box-shadow:0 5px 14px #0e344520 }
 .feature { position:relative;min-width:0 }
 .scene-now { gap:9px;width:100%;padding:0 5px;margin-bottom:9px;font-size:14px }
 .scene-now b { text-overflow:ellipsis;white-space:nowrap;overflow:hidden }

@@ -5,6 +5,7 @@
   <p>Xiaoyu Zhou · Jiahao You · Yajiao Xiong · Dingwei Xian · Yongtao Wang · Ming-Hsuan Yang</p>
   <p>
     <strong><a href="https://chronos4d.github.io/">Project page</a></strong> &nbsp;·&nbsp;
+    <a href="https://chronos4d.github.io/TPAMI_Chronos4D_Submit.pdf">Paper (PDF)</a> &nbsp;·&nbsp;
     <a href="https://chronos4d.github.io/#capabilities">Video gallery</a> &nbsp;·&nbsp;
     <a href="https://chronos4d.github.io/#method">Method</a> &nbsp;·&nbsp;
     <a href="https://chronos4d.github.io/#data">Experiments</a> &nbsp;·&nbsp;
@@ -56,11 +57,11 @@ python3 -m http.server 8000 --bind 127.0.0.1
 Open [localhost:8000](http://127.0.0.1:8000/). You can also open `index.html` directly for offline playback.
 
 <details>
-<summary>Website files and optional paper links</summary>
+<summary>Website files and paper links</summary>
 
 - `catalog.js` connects scenes and camera paths to the clips in `results/`. The published clips are compressed for web playback.
 - `trajectory.js` draws the camera paths. `metrics.js` contains the quantitative tables.
-- To enable the paper links, place `Chronos4D.pdf` (main paper) and `Chronos4D-Appendix.pdf` (paper with supplementary material) beside `index.html`. On HTTP or HTTPS, the page checks each file independently and shows the corresponding link when available.
+- The Paper and PDF buttons open `TPAMI_Chronos4D_Submit.pdf`. To activate the Appendix buttons, upload `Chronos4D-Appendix.pdf` beside `index.html`. On HTTP or HTTPS the buttons become active once the file is available.
 
 </details>
 

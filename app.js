@@ -104,29 +104,29 @@ function navigation() {
   position();
 }
 
-async function linkPDF(file, selector) {
+async function linkAppendix() {
   if (location.protocol==='file:') return;
+  const file = 'Chronos4D-Appendix.pdf';
   let response;
   try {
     response = await fetch(file,{method:'HEAD',cache:'no-store'});
   } catch { return; }
   if (!response.ok || response.headers.get('Content-Length')==='0' ||
       !/^application\/(pdf|octet-stream)\b/i.test(response.headers.get('Content-Type'))) return;
-  $$(selector).forEach(el=>{
-    if (el.tagName==='A') el.href = file;
-    el.hidden = false;
+  $$('.appendix-link').forEach(el=>{
+    el.href = file;
+    el.removeAttribute('aria-disabled');
+    el.title = 'Full paper with supplementary material (PDF)';
   });
 }
 
 function dialogs() {
-  linkPDF('Chronos4D.pdf','.pdf-link, [data-popup="paper"], #paper a');
-  linkPDF('Chronos4D-Appendix.pdf','.appendix-link');
+  linkAppendix();
   $$('[data-popup]').forEach(b => b.onclick = () => {
     const dialog = $('#'+b.dataset.popup);
     if (dialog.id==='paper') {
       const link = $('a',dialog);
-      if (!link.hasAttribute('href')) return;
-      if (navigator.pdfViewerEnabled===false || innerWidth<760) return link.click();
+      if (navigator.pdfViewerEnabled===false) return link.click();
       $('iframe',dialog).src = link.href;
     }
     dialog.showModal();
